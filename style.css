@@ -1,0 +1,315 @@
+/* --- Global Variables & Font --- */
+:root {
+    --primary-color: #5D001E; /* Deep Maroon / Temple Red */
+    --accent-color: #FFC300; /* Deep Gold / Turmeric Yellow */
+    --secondary-accent: #00704A; /* Emerald Green */
+    --text-color: #333;
+    --bg-color: #FDF5E6; /* Creamy background */
+    --card-bg: #fff;
+    --font-main: 'Baloo Chettan 2', cursive;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* --- 1. HERO/BANNER & HEADER --- */
+.hero-banner {
+    background-image: url('assets/hero_banner.jpg'); /* Replace with a high-res image */
+    background-size: cover;
+    background-position: center;
+    background-color: var(--primary-color); /* Fallback color */
+    height: 35vh; /* Visual height */
+    min-height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.menu-header {
+    background-color: rgba(0, 0, 0, 0.4); /* Dark overlay for text readability */
+    padding: 20px 40px;
+    border-radius: 10px;
+    color: white;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-icon {
+    font-size: 2.5em;
+    color: var(--secondary-accent);
+    margin-right: 10px;
+}
+
+.menu-header h1 {
+    font-size: 2.5em;
+    margin: 0;
+}
+
+/* --- 2. STICKY NAVIGATION & SEARCH --- */
+#sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    background-color: var(--card-bg);
+    border-bottom: 2px solid var(--accent-color);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.nav-content {
+    padding: 10px 15px;
+}
+
+.search-bar {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+#menu-search {
+    width: 100%;
+    max-width: 600px;
+    padding: 8px 20px; /* Reduced padding for compact look */
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    font-size: 1em;
+    font-family: var(--font-main);
+}
+
+#menu-search:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 5px rgba(93, 0, 30, 0.5);
+}
+
+/* Filter Buttons */
+.filter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px; /* Reduced gap for compact navigation */
+}
+
+.filter-btn {
+    padding: 8px 15px;
+    border: 2px solid var(--primary-color);
+    border-radius: 25px;
+    cursor: pointer;
+    background-color: transparent;
+    color: var(--primary-color);
+    transition: all 0.3s;
+    font-weight: 600;
+    font-size: 0.9em; /* Smaller font size for navigation */
+}
+
+.filter-btn.active, .filter-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* --- 3. MAIN MENU CONTENT --- */
+.main-content-area {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+.menu-items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+/* Menu Card */
+.menu-card {
+    display: flex;
+    align-items: flex-start;
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Interactive Hover Effect */
+.menu-card:hover {
+    transform: translateY(-8px) rotateZ(-0.5deg);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+.menu-card img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+/* Dish Info */
+.dish-info {
+    padding: 10px 15px 15px 15px;
+    flex-grow: 1;
+    align-self: flex-start;
+}
+
+.dish-info h3 {
+    margin-top: 0;
+    margin-bottom: 3px;
+    color: var(--primary-color);
+    font-size: 1.25em;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.price {
+    color: var(--accent-color);
+    font-size: 1.1em;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.description-short {
+    font-size: 0.85em;
+    color: #666;
+    height: 3.5em; 
+    overflow: hidden; 
+    text-overflow: ellipsis; 
+}
+
+.special-icon {
+    color: var(--secondary-accent);
+    font-size: 0.8em;
+    margin-left: 5px;
+    vertical-align: middle;
+}
+
+/* --- 4. REVIEWS/TESTIMONIALS SECTION --- */
+.reviews-section {
+    background-color: var(--primary-color);
+    padding: 50px 0;
+    text-align: center;
+    color: white;
+}
+
+.reviews-section h2 {
+    font-size: 2em;
+    margin-bottom: 30px;
+}
+
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.review-card {
+    background-color: rgba(255, 255, 255, 0.9);
+    color: var(--text-color);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.review-card p {
+    font-style: italic;
+    font-size: 0.95em;
+}
+
+.review-card .rating {
+    font-size: 1.2em;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+}
+
+.review-card .reviewer {
+    font-style: normal;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+/* --- 5. FOOTER DESIGN --- */
+.site-footer {
+    background-color: #333;
+    color: #f8f8f8;
+    padding-top: 40px;
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #555;
+}
+
+.footer-block {
+    flex: 1 1 200px;
+    margin-bottom: 20px;
+}
+
+.footer-block h3 {
+    color: var(--accent-color);
+    font-size: 1.2em;
+    margin-bottom: 15px;
+}
+
+.footer-block a {
+    color: #f8f8f8;
+    font-size: 1.5em;
+    margin-right: 15px;
+    transition: color 0.3s;
+}
+
+.footer-block a:hover {
+    color: var(--secondary-accent);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 15px 0;
+    font-size: 0.8em;
+    background-color: #222;
+}
+
+/* --- MODAL & SPINNER (Same as before) --- */
+.modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.7); overflow: auto;}
+.modal-content { background-color: white; margin: 8% auto; padding: 30px; border-radius: 12px; width: 90%; max-width: 650px; position: relative;}
+.close-btn { float: right; font-size: 30px; font-weight: 400; color: #888;}
+#modal-details img { width: 100%; height: auto; max-height: 350px; object-fit: cover; border-radius: 8px; margin-bottom: 20px;}
+.order-btn { background-color: var(--accent-color); color: white; padding: 12px 25px; border: none; border-radius: 5px; font-size: 1.1em; cursor: pointer; margin-top: 20px; transition: background-color 0.3s;}
+.order-btn:hover { background-color: #e0ac00; }
+.loading-spinner { border: 8px solid #f3f3f3; border-top: 8px solid var(--primary-color); border-radius: 50%; width: 60px; height: 60px; animation: spin 1s linear infinite; margin: 50px auto; display: none; }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+.show-spinner { display: block !important; }
+
+/* Responsive adjustments for Filter Buttons */
+@media (max-width: 600px) {
+    .filter-controls {
+        justify-content: space-between;
+    }
+    .filter-btn {
+        flex: 1 1 auto; /* Allows buttons to take full width on small screens */
+        font-size: 0.8em;
+    }
+    .review-grid {
+        grid-template-columns: 1fr;
+    }
+}
